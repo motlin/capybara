@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>Capybara Run Run</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" />
+		<link rel="stylesheet" href="/src/styles/game.css" />
+	</head>
+	<body>
+		<div id="wrap">
+			<div id="topbar">
+				<span><span class="lbl">SCORE</span> <span id="score">0</span></span>
+				<span><span class="lbl">TIME</span> <span id="time">0:00</span></span>
+				<span><span class="lbl">DODGED</span> <span id="dodged">0</span></span>
+				<span><span class="lbl">BEST</span> <span id="best">0</span></span>
+				<button id="mute" title="Mute (M)">SND ON</button>
+			</div>
+			<div id="stage">
+				<canvas id="c" width="180" height="240"></canvas>
+				<div id="toast"></div>
+				<button id="bombBtn" class="hidden">BOMB 0</button>
+				<div id="overlay"></div>
+			</div>
+			<div id="help">
+				Move: <b>&larr; &rarr;</b> or <b>A D</b>, mouse, or touch (flying: <b>&uarr; &darr;</b> /
+				<b>W S</b> too) &nbsp;|&nbsp; Bubble shield: <b>double-tap SPACE</b> (or double-tap the screen)
+				&nbsp;|&nbsp; Bomb: <b>B</b> or the BOMB button &nbsp;|&nbsp; <b>P</b> pause &nbsp;|&nbsp; <b>M</b> mute
+			</div>
+		</div>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

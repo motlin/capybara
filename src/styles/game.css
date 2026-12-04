@@ -1,0 +1,302 @@
+/* The whole page is pixel art: one 8-bit font, and every size a multiple of the playfield's scale, --s, which src/game/layout.ts sets. */
+:root
+{
+	--s: 3;
+}
+
+*
+{
+	box-sizing: border-box;
+}
+
+html,
+body
+{
+	margin: 0;
+	height: 100%;
+	background: #1a1426;
+	color: #fff;
+	overflow: hidden;
+	font-family: "Press Start 2P", monospace;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#wrap
+{
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 8px;
+}
+
+#topbar
+{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	font-size: clamp(8px, calc(var(--s) * 3.2px), 14px);
+	color: #ffe9b8;
+}
+
+#topbar .lbl
+{
+	color: #b9a6e0;
+}
+
+#mute
+{
+	font: inherit;
+	color: #ffe9b8;
+	background: #2b2140;
+	border: 2px solid #4a3a6e;
+	padding: 4px 6px;
+	cursor: pointer;
+}
+
+#stage
+{
+	position: relative;
+	border: 4px solid #2b2140;
+	box-shadow:
+		0 0 0 4px #4a3a6e,
+		0 10px 30px rgba(0, 0, 0, 0.5);
+	touch-action: none;
+	cursor: crosshair;
+}
+
+canvas
+{
+	display: block;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+#overlay
+{
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 6%;
+	background: rgba(12, 8, 28, 0.55);
+	line-height: 1.7;
+}
+
+#overlay.hidden
+{
+	display: none;
+}
+
+#overlay.over
+{
+	background: rgba(12, 8, 28, 0.35);
+	justify-content: flex-start;
+	padding-top: 14%;
+}
+
+.title
+{
+	font-size: calc(var(--s) * 7px);
+	color: #ffd35a;
+	text-shadow:
+		calc(var(--s) * 1px) calc(var(--s) * 1px) 0 #a0461e,
+		calc(var(--s) * 2px) calc(var(--s) * 2px) 0 #3a1a10;
+	line-height: 1.4;
+	margin-bottom: 0.6em;
+}
+
+.sub
+{
+	font-size: calc(var(--s) * 3px);
+	color: #fff;
+	margin: 0.3em 0;
+}
+
+.gap
+{
+	margin-top: 0.8em;
+}
+
+.gap-sm
+{
+	margin-top: 0.6em;
+}
+
+.dim
+{
+	color: #c8b8ef;
+}
+
+.wings
+{
+	color: #ffe27a;
+}
+
+.storms
+{
+	color: #ff6a8a;
+}
+
+.bombs
+{
+	color: #ffb347;
+}
+
+.record
+{
+	color: #ffd35a;
+}
+
+.orange
+{
+	color: #ff9a3a;
+}
+
+.melon
+{
+	color: #ff5a6a;
+}
+
+.clock
+{
+	color: #ffd35a;
+}
+
+.star
+{
+	color: #fff27a;
+}
+
+.big
+{
+	font-size: calc(var(--s) * 4.2px);
+	color: #ffd35a;
+}
+
+.blink
+{
+	animation: blink 1s steps(2) infinite;
+	color: #7ff3ff;
+	margin-top: 1em;
+	font-size: calc(var(--s) * 3.4px);
+}
+
+.new
+{
+	color: #7dff7a;
+	font-size: calc(var(--s) * 3.6px);
+	animation: blink 0.6s steps(2) infinite;
+}
+
+.panel
+{
+	background: rgba(20, 14, 44, 0.85);
+	border: calc(var(--s) * 1px) solid #4a3a6e;
+	padding: 1em 1.2em;
+}
+
+@keyframes blink
+{
+	50%
+	{
+		opacity: 0.25;
+	}
+}
+
+#toast
+{
+	position: absolute;
+	left: 50%;
+	top: 16%;
+	transform: translate(-50%, 0);
+	pointer-events: none;
+	opacity: 0;
+	font-size: calc(var(--s) * 4px);
+	white-space: nowrap;
+	text-shadow: 2px 2px 0 #000;
+}
+
+#toast.show
+{
+	animation: toast 1.1s ease-out forwards;
+}
+
+@keyframes toast
+{
+	0%
+	{
+		opacity: 0;
+		transform: translate(-50%, 6px) scale(0.6);
+	}
+	15%
+	{
+		opacity: 1;
+		transform: translate(-50%, 0) scale(1.15);
+	}
+	30%
+	{
+		transform: translate(-50%, 0) scale(1);
+	}
+	75%
+	{
+		opacity: 1;
+	}
+	100%
+	{
+		opacity: 0;
+		transform: translate(-50%, -18px);
+	}
+}
+
+#bombBtn
+{
+	position: absolute;
+	right: 3%;
+	bottom: 3%;
+	font-family: inherit;
+	font-size: calc(var(--s) * 3px);
+	color: #fff;
+	background: #c2410c;
+	border: calc(var(--s) * 1px) solid #ffb347;
+	padding: 0.6em 0.8em;
+	cursor: pointer;
+	box-shadow: 0 calc(var(--s) * 1px) 0 #5a1a05;
+	touch-action: manipulation;
+}
+
+#bombBtn.empty
+{
+	background: #3a2f52;
+	border-color: #5a4a7a;
+	color: #9a8ac0;
+	box-shadow: none;
+}
+
+#bombBtn.hidden
+{
+	display: none;
+}
+
+#help
+{
+	font-size: clamp(6px, calc(var(--s) * 2.4px), 10px);
+	color: #b9a6e0;
+	text-align: center;
+	line-height: 1.8;
+	max-width: 100%;
+}
+
+#help b
+{
+	color: #7ff3ff;
+	font-weight: normal;
+}
