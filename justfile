@@ -45,6 +45,14 @@ typecheck: install
 build: install
     vp run --cache build
 
+# Render the app icons in public/ from scripts/icons/*.svg
+icons:
+    cp scripts/icons/favicon.svg public/favicon.svg
+    rsvg-convert -w 192 -h 192 scripts/icons/favicon.svg -o public/icons/icon-192.png
+    rsvg-convert -w 512 -h 512 scripts/icons/favicon.svg -o public/icons/icon-512.png
+    rsvg-convert -w 512 -h 512 scripts/icons/icon-maskable.svg -o public/icons/icon-maskable-512.png
+    rsvg-convert -w 180 -h 180 scripts/icons/apple-touch-icon.svg -o public/icons/apple-touch-icon.png
+
 # scripts/parallel.sh "vp run --cache test:run" "pnpm exec playwright test"
 test-suites: install build
     scripts/parallel.sh "vp run --cache test:run" "pnpm exec playwright test"

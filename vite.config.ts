@@ -1,4 +1,5 @@
 import {defineConfig} from "vite-plus";
+import {serviceWorker} from "./scripts/service-worker-build.ts";
 
 process.title = "capybara";
 
@@ -233,6 +234,7 @@ export default defineConfig(
 				typeCheck: true,
 			},
 		},
+		plugins: [serviceWorker()],
 		build:
 		{
 			outDir: "dist",
