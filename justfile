@@ -53,6 +53,10 @@ icons:
     rsvg-convert -w 512 -h 512 scripts/icons/icon-maskable.svg -o public/icons/icon-maskable-512.png
     rsvg-convert -w 180 -h 180 scripts/icons/apple-touch-icon.svg -o public/icons/apple-touch-icon.png
 
+# Render the link preview image public/og.jpg from scripts/icons/og.svg, with its Press Start 2P font
+og-image: install
+    node scripts/og-image.ts
+
 # scripts/parallel.sh "vp run --cache test:run" "pnpm exec playwright test"
 test-suites: install build
     scripts/parallel.sh "vp run --cache test:run" "pnpm exec playwright test"
