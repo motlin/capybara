@@ -46,7 +46,7 @@ it("gives link previews a title, description and an absolute image URL, and link
 		`<meta property="og:image" content="https://capybara.motlin.com/og.jpg" />`,
 		`<meta property="og:image:width" content="1200" />`,
 		`<meta property="og:image:height" content="630" />`,
-		`<meta property="og:image:alt" content="A pixel-art capybara on the grass as swords fall from a blue sky" />`,
+		`<meta property="og:image:alt" content="A pixel-art capybara in a bubble shield as swords fall from the sky" />`,
 		`<meta name="twitter:card" content="summary_large_image" />`,
 		`<meta name="twitter:title" content="Capybara Run Run" />`,
 		`<meta name="twitter:description" content="${DESCRIPTION}" />`,
